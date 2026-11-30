@@ -95,11 +95,11 @@ class _NoteEditorState extends State<NoteEditor> {
   final _composerFocus = FocusNode();
   final _scroll = ScrollController();
   List<_Block> _blocks = [];
-  String? _editingId; // düzenlenen yazı mesajı
   Timer? _saveTimer;
   int _loadedModified = 0;
   String _savedJson = '';
   bool _busy = false;
+  bool _saving = false;
   late final AppState _state;
 
   bool get _mobile => Platform.isAndroid || Platform.isIOS;
@@ -130,11 +130,38 @@ class _NoteEditorState extends State<NoteEditor> {
   /// Not başka bir cihazda değiştiyse ve biz yazmıyorsak ekranı güncelle.
   void _onStateChanged() {
     final n = _state.noteById(widget.noteId);
-    if (n == null || _saveTimer != null || !mounted) return;
+    if (n == null || _saveTimer != null || _saving || !mounted) return;
+    // Bir liste maddesi yazılırken yeniden yükleme imleci kaybettirir
+    if (_isEditingItem()) return;
     if (n.modified != _loadedModified &&
-        (n.title != _title.text || jsonEncode(n.content) != jsonEncode(_content()))) {
+        (n.title != _title.text || _canon(n.content) != _canon(_content()))) {
       setState(() => _load(n));
     }
+  }
+
+  bool _isEditingItem() {
+    final f = FocusManager.instance.primaryFocus;
+    if (f == null) return false;
+    for (final b in _blocks) {
+      for (final i in b.items ?? const <_Item>[]) {
+        if (i.focus == f) return true;
+      }
+    }
+    return false;
+  }
+
+  /// Sunucu JSON anahtarlarını farklı sırada döndürebilir: sıradan bağımsız karşılaştırma
+  static String _canon(Object? v) {
+    Object? norm(Object? x) {
+      if (x is Map) {
+        final keys = x.keys.map((k) => k.toString()).toList()..sort();
+        return {for (final k in keys) k: norm(x[k])};
+      }
+      if (x is List) return x.map(norm).toList();
+      return x;
+    }
+
+    return jsonEncode(norm(v));
   }
 
   void _changed() {
@@ -150,7 +177,12 @@ class _NoteEditorState extends State<NoteEditor> {
     final content = _content();
     final json = jsonEncode(content);
     if (json == _savedJson && n.title == _title.text) return;
-    await _state.saveNoteContent(n, title: _title.text, content: content);
+    _saving = true;
+    try {
+      await _state.saveNoteContent(n, title: _title.text, content: content);
+    } finally {
+      _saving = false;
+    }
     _savedJson = json;
     _loadedModified = n.modified;
   }
@@ -167,7 +199,7 @@ class _NoteEditorState extends State<NoteEditor> {
   void dispose() {
     _state.removeListener(_onStateChanged);
     // Gönderilmemiş yazı kaybolmasın
-    if (_composer.text.trim().isNotEmpty && _editingId == null) {
+    if (_composer.text.trim().isNotEmpty) {
       _blocks.add(_Block.create('text', {'text': _composer.text.trim()}));
       _saveTimer ??= Timer(Duration.zero, () {});
     }
@@ -202,31 +234,28 @@ class _NoteEditorState extends State<NoteEditor> {
   void _send() {
     final text = _composer.text.trim();
     if (text.isEmpty) return;
-    if (_editingId != null) {
-      final b = _blocks.where((x) => x.id == _editingId).firstOrNull;
-      if (b != null) {
-        b.data['text'] = text;
-        b.data['edited'] = DateTime.now().millisecondsSinceEpoch;
-      }
-      setState(() => _editingId = null);
-      _changed();
-    } else {
-      _add(_Block.create('text', {'text': text}));
-    }
+    _add(_Block.create('text', {'text': text}));
     _composer.clear();
     if (!_mobile) _composerFocus.requestFocus();
   }
 
-  void _startEdit(_Block b) {
-    setState(() => _editingId = b.id);
-    _composer.text = b.text;
-    _composer.selection = TextSelection.collapsed(offset: _composer.text.length);
-    _composerFocus.requestFocus();
-  }
-
-  void _cancelEdit() {
-    setState(() => _editingId = null);
-    _composer.clear();
+  /// Yazı mesajını tam ekran, geniş bir düzenleyicide açar.
+  Future<void> _startEdit(_Block b) async {
+    final text = await Navigator.of(context).push<String>(MaterialPageRoute(
+      fullscreenDialog: true,
+      builder: (_) => _TextEditPage(initial: b.text),
+    ));
+    if (text == null || !mounted) return;
+    if (text.trim().isEmpty) {
+      _remove(b);
+      return;
+    }
+    if (text.trim() == b.text) return;
+    setState(() {
+      b.data['text'] = text.trim();
+      b.data['edited'] = DateTime.now().millisecondsSinceEpoch;
+    });
+    _changed();
   }
 
   void _remove(_Block b) {
@@ -596,18 +625,6 @@ class _NoteEditorState extends State<NoteEditor> {
                   ),
           ),
         ),
-        // Düzenleme şeridi
-        if (_editingId != null)
-          Container(
-            color: theme.colorScheme.secondaryContainer,
-            padding: const EdgeInsets.fromLTRB(16, 4, 4, 4),
-            child: Row(children: [
-              const Icon(Icons.edit, size: 16),
-              const SizedBox(width: 8),
-              const Expanded(child: Text('Mesaj düzenleniyor')),
-              IconButton(icon: const Icon(Icons.close), tooltip: 'Vazgeç', onPressed: _cancelEdit),
-            ]),
-          ),
         // Mesaj kutusu
         SafeArea(
           top: false,
@@ -662,8 +679,8 @@ class _NoteEditorState extends State<NoteEditor> {
                         onPressed: _busy ? null : _dictate,
                       )
                     : IconButton.filled(
-                        tooltip: _editingId != null ? 'Kaydet' : 'Gönder',
-                        icon: Icon(_editingId != null ? Icons.check : Icons.send),
+                        tooltip: 'Gönder',
+                        icon: const Icon(Icons.send),
                         onPressed: _send,
                       ),
               ],
@@ -684,7 +701,10 @@ class _NoteEditorState extends State<NoteEditor> {
     var pad = const EdgeInsets.fromLTRB(12, 8, 12, 4);
     switch (b.type) {
       case 'text':
-        content = Text(b.text, style: theme.textTheme.bodyLarge);
+        content = GestureDetector(
+          onDoubleTap: () => _startEdit(b),
+          child: Text(b.text, style: theme.textTheme.bodyLarge),
+        );
       case 'checklist':
         content = _ChecklistView(
           block: b,
@@ -892,6 +912,7 @@ class _ChecklistView extends StatelessWidget {
                   focusNode: items[i].focus,
                   onChanged: (_) => onChanged(),
                   onSubmitted: (_) => _addAfter(i),
+                  onEditingComplete: () {}, // varsayılan "sonraki alana geç" davranışını kapat
                   textInputAction: TextInputAction.next,
                   style: items[i].done
                       ? TextStyle(decoration: TextDecoration.lineThrough, color: theme.hintColor)
@@ -932,6 +953,66 @@ class NoteEditorPage extends StatelessWidget {
       body: SafeArea(
         top: false,
         child: NoteEditor(noteId: noteId, onClosed: () => Navigator.of(context).maybePop()),
+      ),
+    );
+  }
+}
+
+/// Bir yazı mesajını geniş, tam ekran düzenleme sayfası.
+class _TextEditPage extends StatefulWidget {
+  final String initial;
+  const _TextEditPage({required this.initial});
+
+  @override
+  State<_TextEditPage> createState() => _TextEditPageState();
+}
+
+class _TextEditPageState extends State<_TextEditPage> {
+  late final TextEditingController _c = TextEditingController(text: widget.initial);
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  void _done() => Navigator.of(context).pop(_c.text);
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text('Mesajı düzenle'),
+        actions: [
+          Padding(
+            padding: const EdgeInsets.only(right: 8),
+            child: FilledButton.icon(onPressed: _done, icon: const Icon(Icons.check), label: const Text('Kaydet')),
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: CallbackShortcuts(
+          bindings: {const SingleActivator(LogicalKeyboardKey.enter, control: true): _done},
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+            child: TextField(
+              controller: _c,
+              autofocus: true,
+              expands: true,
+              maxLines: null,
+              minLines: null,
+              keyboardType: TextInputType.multiline,
+              textCapitalization: TextCapitalization.sentences,
+              textAlignVertical: TextAlignVertical.top,
+              style: Theme.of(context).textTheme.bodyLarge?.copyWith(fontSize: 18, height: 1.5),
+              decoration: InputDecoration(
+                hintText: 'Yaz...',
+                filled: true,
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
+              ),
+            ),
+          ),
+        ),
       ),
     );
   }
