@@ -1,7 +1,9 @@
 package com.notsunucu.notlarim
 
+import android.app.PendingIntent
 import android.appwidget.AppWidgetManager
 import android.content.Context
+import android.content.Intent
 import android.content.SharedPreferences
 import android.net.Uri
 import android.view.View
@@ -156,6 +158,17 @@ class SelectedWidgetProvider : HomeWidgetProvider() {
         }
         v.setOnClickPendingIntent(R.id.s_root, open(headerUri))
         v.setOnClickPendingIntent(R.id.s_header, open(headerUri))
+        // ✏️ düğmesi: bu widget'ın seçim penceresini yeniden aç (Android 12 öncesinde sistemde bu seçenek yok)
+        val cfg = Intent(context, WidgetConfigActivity::class.java)
+            .putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, widgetId)
+            .setData(Uri.parse("$scheme://widget-config/$widgetId"))
+            .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+        v.setOnClickPendingIntent(
+            R.id.s_change,
+            PendingIntent.getActivity(
+                context, widgetId, cfg, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            ),
+        )
         v.setTextViewText(R.id.s_empty, empty ?: "")
         v.setViewVisibility(R.id.s_empty, if (empty == null) View.GONE else View.VISIBLE)
 

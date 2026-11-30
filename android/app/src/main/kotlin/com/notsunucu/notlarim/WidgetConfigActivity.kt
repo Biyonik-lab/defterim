@@ -25,6 +25,7 @@ class WidgetConfigActivity : Activity() {
         }
 
         val data = HomeWidgetPlugin.getData(this)
+        val current = data.getString("sel_$widgetId", "") ?: ""
         val cat = SelectedWidgetProvider.catalog(data)
         val folders = cat.optJSONObject("folders") ?: JSONObject()
         val notes = cat.optJSONObject("notes") ?: JSONObject()
@@ -45,15 +46,16 @@ class WidgetConfigActivity : Activity() {
         val labels = mutableListOf<String>()
         val values = mutableListOf<String>()
         val folderList = folders.keys().asSequence().map { it to path(it) }.sortedBy { it.second.lowercase() }.toList()
+        fun mark(value: String) = if (value == current) "  ✓" else ""
         for ((id, p) in folderList) {
-            labels += "📁  $p"
+            labels += "📁  $p" + mark("folder:$id")
             values += "folder:$id"
         }
         val noteList = notes.keys().asSequence().map { it to notes.getJSONObject(it) }
             .sortedByDescending { it.second.optLong("mod") }.toList()
         for ((id, n) in noteList) {
             val folder = if (n.isNull("folder")) "" else path(n.optString("folder"))
-            labels += "📝  " + n.optString("title") + if (folder.isEmpty()) "" else "  ·  $folder"
+            labels += "📝  " + n.optString("title") + (if (folder.isEmpty()) "" else "  ·  $folder") + mark("note:$id")
             values += "note:$id"
         }
 

@@ -7,4 +7,5 @@
     <string name="widget_missing">Seçilen not veya klasör bulunamadı. Widget\'ı kaldırıp yeniden ekleyebilirsin.</string>
     <string name="widget_folder_empty">Bu klasör boş.</string>
     <string name="widget_note_empty">Bu not boş.</string>
+    <string name="widget_change">Gösterilen notu veya klasörü değiştir</string>
 </resources>
