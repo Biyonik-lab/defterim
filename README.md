@@ -83,6 +83,11 @@ Windows kurulum dosyası için [Inno Setup 6](https://jrsoftware.org/isinfo.php)
 ISCC /DAppVersion=1.0.1 kurulum/Defterim.iss
 ```
 
+## Lisans
+
+[MIT](LICENSE) — kodu serbestçe kullanabilir, değiştirebilir ve dağıtabilirsin; telif ve lisans
+notunu koruman yeterli.
+
 ## İletişim
 
 Yapımcı: **biyoniktech@gmail.com**
