@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defterim — Sunucusuz not uygulaması</title>
+<meta name="description" content="Aynı Wi-Fi ağındaki cihazlar arasında şifreli eşitlenen, sunucu ve hesap gerektirmeyen not uygulaması. Windows ve Android.">
+<link rel="icon" href="logo.png">
+<meta property="og:title" content="Defterim">
+<meta property="og:description" content="Sunucusuz, şifreli, aynı Wi-Fi'de eşitlenen not uygulaması.">
+<meta property="og:image" content="logo.png">
+<style>
+  :root {
+    --bg: #f6f7fb; --card: #ffffff; --text: #16181d; --muted: #5b6270; --line: #e6e8f0;
+    --accent: #0d9488; --accent2: #0ea5e9; --chip: #e6f6f4;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111317; --card: #1b1e24; --text: #eceef2; --muted: #a1a7b3; --line: #2a2e36; --chip: #12312e; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+  header { padding: 64px 0 40px; text-align: center; }
+  header img { width: 112px; height: 112px; border-radius: 28px; box-shadow: 0 12px 32px rgba(13,148,136,.28); }
+  h1 { font-size: clamp(2.2rem, 6vw, 3.2rem); margin: 20px 0 8px; letter-spacing: -0.02em; }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 620px; margin: 0 auto; }
+  .downloads { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 32px 0 12px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 14px;
+    text-decoration: none; font-weight: 600; color: #fff;
+    background: linear-gradient(135deg, var(--accent), var(--accent2)); box-shadow: 0 6px 18px rgba(14,165,233,.25); }
+  .btn.alt { background: var(--card); color: var(--text); border: 1px solid var(--line); box-shadow: none; }
+  .btn svg { width: 22px; height: 22px; flex: none; }
+  .btn small { display: block; font-weight: 400; opacity: .85; font-size: .8rem; line-height: 1.2; }
+  .version { color: var(--muted); font-size: .9rem; }
+  .version a { color: inherit; }
+  section { padding: 40px 0; }
+  h2 { font-size: 1.6rem; margin: 0 0 20px; text-align: center; }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 20px; }
+  .card .ic { width: 42px; height: 42px; border-radius: 12px; background: var(--chip); color: var(--accent);
+    display: grid; place-items: center; font-size: 22px; margin-bottom: 10px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+  .card p { margin: 0; color: var(--muted); font-size: .95rem; }
+  ol.steps { counter-reset: s; list-style: none; padding: 0; margin: 0 auto; max-width: 640px; }
+  ol.steps li { counter-increment: s; position: relative; padding: 4px 0 18px 52px; }
+  ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 36px; height: 36px;
+    border-radius: 50%; display: grid; place-items: center; font-weight: 700; color: #fff;
+    background: linear-gradient(135deg, var(--accent), var(--accent2)); }
+  code { background: var(--chip); padding: 2px 6px; border-radius: 6px; font-size: .9em; }
+  .note { max-width: 680px; margin: 0 auto; color: var(--muted); font-size: .92rem; }
+  .note p { margin: 8px 0; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; text-align: center; color: var(--muted); font-size: .9rem; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="logo.png" alt="Defterim logosu">
+    <h1>Defterim</h1>
+    <p class="lead">Sunucu ve hesap gerektirmeyen not uygulaması. Aynı Wi-Fi ağındaki cihazlar
+      notları birbirleriyle <b>şifreli</b> olarak eşitler — evde ya da işyerinde.</p>
+
+    <div class="downloads">
+      <a class="btn" href="https://github.com/Biyonik-lab/defterim/releases/latest/download/Defterim-Kurulum.exe">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5.5 10.5 4.5v7H3zm8.5-1.1L21 3v8.5h-9.5zM3 12.5h7.5v7L3 18.5zm8.5 0H21V21l-9.5-1.4z"/></svg>
+        <span>Windows için indir<small>Windows 10 / 11 · 64 bit</small></span>
+      </a>
+      <a class="btn" href="https://github.com/Biyonik-lab/defterim/releases/latest/download/Defterim.apk">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.6 9.48l1.84-3.18a.38.38 0 0 0-.66-.38l-1.86 3.22a11.4 11.4 0 0 0-9.84 0L5.22 5.92a.38.38 0 0 0-.66.38L6.4 9.48A10.8 10.8 0 0 0 1 18h22a10.8 10.8 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+        <span>Android için indir<small>Android 7.0 ve üzeri · APK</small></span>
+      </a>
+      <a class="btn alt" href="https://github.com/Biyonik-lab/defterim">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>
+        <span>Kaynak kod<small>GitHub</small></span>
+      </a>
+    </div>
+    <p class="version" id="version">Son sürüm: <a href="https://github.com/Biyonik-lab/defterim/releases/latest">GitHub Releases</a></p>
+  </header>
+
+  <section>
+    <h2>Neler var?</h2>
+    <div class="grid">
+      <div class="card"><div class="ic">📶</div><h3>Sunucu yok, hesap yok</h3><p>Aynı Wi-Fi'deki cihazlar birbirini kendisi bulur ve notları doğrudan eşitler.</p></div>
+      <div class="card"><div class="ic">🔒</div><h3>Şifreli eşitleme</h3><p>Cihazlar arası tüm trafik ağ kodundan türetilen anahtarla AES-256 ile şifrelenir.</p></div>
+      <div class="card"><div class="ic">💬</div><h3>Mesajlaşma tarzı notlar</h3><p>Yazdığın ya da eklediğin her şey nota bir balon olarak düşer; saat ve tarih görünür.</p></div>
+      <div class="card"><div class="ic">📎</div><h3>Zengin içerik</h3><p>Yapılacaklar listesi, kameradan fotoğraf, dosya, sesle yazma, konum ve rehberden kişi.</p></div>
+      <div class="card"><div class="ic">🗂️</div><h3>Klasörler ve renkler</h3><p>İç içe klasörler, renk şeritleri, sabitleme ve çöp kutusu.</p></div>
+      <div class="card"><div class="ic">💾</div><h3>Yedekleme</h3><p>Tek dokunuşla .zip yedeği; otomatik günlük yedek ve son 7 günü saklama.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Nasıl kullanılır?</h2>
+    <ol class="steps">
+      <li><b>İlk cihazda</b> uygulamayı aç, <b>Yeni ağ kur</b>'u seç ve çıkan ağ kodunu not al (örn. <code>K7QM-29XP-H4TC</code>).</li>
+      <li><b>Diğer cihazlarda</b> <b>Ağa katıl</b>'ı seç ve aynı ağ kodunu gir.</li>
+      <li>Cihazlar aynı Wi-Fi'deyken ve uygulama açıkken notlar birkaç saniyede bir eşitlenir.</li>
+    </ol>
+    <div class="note">
+      <p>Aynı ağ kodunu bilen herkes aynı notları görür: kodu paylaşmazsan notlar yalnızca senin cihazlarında kalır, bir ekiple paylaşırsan ortak defter olur.</p>
+      <p><b>Windows:</b> Kurulum dosyası imzalı olmadığı için "Bilinmeyen yayıncı" uyarısı çıkabilir — <i>Ek bilgi → Yine de çalıştır</i>. İlk açılışta güvenlik duvarı sorarsa <i>Özel ağlar</i> için izin ver.</p>
+      <p><b>Android:</b> APK'yı açarken "bilinmeyen kaynaklardan yükleme" izni istenirse dosyayı açtığın uygulamaya izin ver.</p>
+    </div>
+  </section>
+
+  <footer>
+    Yapımcı: <a href="mailto:biyoniktech@gmail.com">biyoniktech@gmail.com</a> ·
+    <a href="https://github.com/Biyonik-lab/defterim">GitHub</a>
+  </footer>
+</div>
+<script>
+  // Son sürüm numarasını GitHub'dan göster (başarısız olursa sabit metin kalır)
+  fetch('https://api.github.com/repos/Biyonik-lab/defterim/releases/latest')
+    .then(r => r.ok ? r.json() : null)
+    .then(j => {
+      if (!j || !j.tag_name) return;
+      const d = new Date(j.published_at).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('version').innerHTML =
+        'Son sürüm: <a href="' + j.html_url + '">' + j.tag_name.replace(/^v/, '') + '</a> · ' + d;
+    })
+    .catch(() => {});
+</script>
+</body>
+</html>
