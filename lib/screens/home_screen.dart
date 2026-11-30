@@ -1,8 +1,11 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../config.dart';
 import '../data/app_state.dart';
+import '../data/home_widgets.dart';
 import '../data/models.dart';
 import '../data/sync_service.dart';
 import '../data/util.dart';
@@ -22,16 +25,34 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
   String? _folderId; // şu an açık klasör (null = en üst)
   String? _selectedNoteId; // geniş ekranda sağda açık not
 
+  StreamSubscription<Uri?>? _widgetSub;
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _widgetSub = HomeWidgets.listen(_onWidgetTap);
   }
 
   @override
   void dispose() {
+    _widgetSub?.cancel();
     WidgetsBinding.instance.removeObserver(this);
     super.dispose();
+  }
+
+  /// Ana ekran widget'ına dokunuldu: notu aç veya yeni not oluştur.
+  void _onWidgetTap(Uri uri) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted) return;
+      if (uri.host == 'new') {
+        _newNote();
+      } else if (uri.host == 'note') {
+        final id = uri.queryParameters['id'];
+        final n = id == null ? null : context.read<AppState>().noteById(id);
+        if (n != null && !n.isDeleted) _openNote(n.id);
+      }
+    });
   }
 
   @override

@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../config.dart';
 import 'backup.dart';
+import 'home_widgets.dart';
 import 'crypto_box.dart';
 import 'local_db.dart';
 import 'models.dart';
@@ -209,6 +210,13 @@ class AppState extends ChangeNotifier {
   void _changed() {
     notifyListeners();
     _sync?.schedule();
+  }
+
+  /// Her değişiklikte Android ana ekran widget'ı da güncellensin
+  @override
+  void notifyListeners() {
+    super.notifyListeners();
+    HomeWidgets.schedule(appTitle, () => notes);
   }
 
   int get _now => DateTime.now().millisecondsSinceEpoch;
