@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_selected_label">Defterim: Seçili not / klasör</string>
+    <string name="widget_selected_desc">Seçtiğin notun içeriğini veya bir klasördeki notları gösterir</string>
+    <string name="widget_pick_title">Widget\'ta ne gösterilsin?</string>
+    <string name="widget_pick_empty">Henüz not yok. Önce Defterim\'de bir not veya klasör oluştur, sonra widget\'ı yeniden ekle.</string>
+    <string name="widget_missing">Seçilen not veya klasör bulunamadı. Widget\'ı kaldırıp yeniden ekleyebilirsin.</string>
+    <string name="widget_folder_empty">Bu klasör boş.</string>
+    <string name="widget_note_empty">Bu not boş.</string>
+</resources>

@@ -47,6 +47,13 @@ class _HomeScreenState extends State<HomeScreen> with WidgetsBindingObserver {
       if (!mounted) return;
       if (uri.host == 'new') {
         _newNote();
+      } else if (uri.host == 'folder') {
+        final id = uri.queryParameters['id'];
+        final f = id == null ? null : context.read<AppState>().folderById(id);
+        if (f != null && !f.isDeleted) {
+          Navigator.of(context).popUntil((r) => r.isFirst);
+          _openFolder(f.id);
+        }
       } else if (uri.host == 'note') {
         final id = uri.queryParameters['id'];
         final n = id == null ? null : context.read<AppState>().noteById(id);

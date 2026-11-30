@@ -36,7 +36,7 @@
 - **Klasörler** — iç içe klasörler, renk şeritleri, sabitleme, çöp kutusu
 - **Mesajlaşma tarzı notlar** — yazdığın veya eklediğin her şey nota bir balon olarak düşer
 - **Zengin içerik** — yapılacaklar listesi, kameradan fotoğraf, dosya, sesle yazma, konum, rehberden kişi
-- **Ana ekran widget'ları (Android)** — son notlar listesi ve tek dokunuşla yeni not
+- **Ana ekran widget'ları (Android)** — son notlar listesi, seçtiğin bir notun veya klasörün içeriği ve tek dokunuşla yeni not
 - **Yedekleme** — tek dokunuşla .zip yedeği, otomatik günlük yedek (son 7 gün)
 - **Açık / koyu tema**, Türkçe arayüz
 

@@ -216,7 +216,7 @@ class AppState extends ChangeNotifier {
   @override
   void notifyListeners() {
     super.notifyListeners();
-    HomeWidgets.schedule(appTitle, () => notes);
+    HomeWidgets.schedule(appTitle, () => notes, () => folders);
   }
 
   int get _now => DateTime.now().millisecondsSinceEpoch;
