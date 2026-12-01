@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defterim Gizlilik Politikası</title>
+<meta name="description" content="Defterim uygulamasının gizlilik politikası">
+<link rel="icon" href="logo.png">
+<style>
+  :root { --bg: #f6f7fb; --card: #ffffff; --text: #16181d; --muted: #5b6270; --line: #e6e8f0; --accent: #0d9488; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #111317; --card: #1b1e24; --text: #eceef2; --muted: #a1a7b3; --line: #2a2e36; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.7 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 760px; margin: 0 auto; padding: 32px 16px 64px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+  h1 { font-size: 2rem; margin: 12px 0 4px; letter-spacing: -0.01em; }
+  h2 { font-size: 1.2rem; margin: 28px 0 8px; }
+  .muted { color: var(--muted); }
+  a { color: var(--accent); }
+  header { display: flex; align-items: center; gap: 12px; }
+  header img { width: 44px; height: 44px; border-radius: 10px; }
+  ul { padding-left: 1.2em; }
+</style>
+</head>
+<body>
+<main>
+  <header><img src="logo.png" alt=""><a href="./">← Defterim</a></header>
+  <h1>Gizlilik Politikası</h1>
+  <p class="muted">Son güncelleme: 30 Kasım 2026</p>
+
+  <div class="card">
+    <p><strong>Kısaca:</strong> Defterim hiçbir kişisel veriyi toplamaz, saklamaz ya da paylaşmaz. Notlarınız yalnızca sizin cihazlarınızda durur ve yalnızca sizin kurduğunuz grup içindeki cihazlarla, aynı yerel ağ (Wi-Fi) üzerinden şifreli olarak eşitlenir. Geliştiricinin veya herhangi bir üçüncü tarafın sunucusu yoktur.</p>
+
+    <h2>1. Hangi veriler işlenir?</h2>
+    <p>Uygulamaya girdiğiniz notlar, klasörler, listeler, fotoğraflar, dosyalar, konumlar ve kişi bilgileri <strong>yalnızca cihazınızda</strong> saklanır. Bu veriler geliştiriciye ya da başka bir kuruluşa gönderilmez.</p>
+
+    <h2>2. Cihazlar arası eşitleme</h2>
+    <ul>
+      <li>Eşitleme yalnızca aynı yerel ağdaki ve aynı grup kodunu kullanan cihazlar arasında yapılır.</li>
+      <li>Aktarılan tüm içerik, grup kodundan türetilen anahtarla <strong>AES-256-GCM</strong> ile şifrelenir.</li>
+      <li>Cihazlar birbirini bulmak için yerel ağda duyuru mesajları gönderir. Bu mesajlar not içeriği taşımaz.</li>
+      <li>Veriler internete veya buluta yüklenmez.</li>
+    </ul>
+
+    <h2>3. İzinler ve neden istendikleri</h2>
+    <ul>
+      <li><strong>Mikrofon:</strong> Yalnızca sesle yazma özelliğini kullandığınızda. Konuşma, cihazınızın konuşma tanıma hizmeti (Android'de genellikle Google) tarafından metne çevrilir. Defterim ses kaydı saklamaz. Bu hizmetin veri uygulamaları kendi sağlayıcısının gizlilik politikasına tabidir.</li>
+      <li><strong>Kamera:</strong> Yalnızca nota fotoğraf eklemek istediğinizde.</li>
+      <li><strong>Konum:</strong> Yalnızca nota konum eklemek istediğinizde, o anki konumu bir kez almak için. Arka planda konum takibi yapılmaz.</li>
+      <li><strong>Kişiler:</strong> Yalnızca nota kişi eklemek istediğinizde, seçtiğiniz kişinin bilgilerini nota kopyalamak için.</li>
+      <li><strong>Ağ erişimi:</strong> Yerel ağdaki diğer cihazlarınızla eşitleme ve harita görünümündeki harita karolarını yüklemek için.</li>
+    </ul>
+
+    <h2>4. Harita görünümü</h2>
+    <p>Notlara eklenen konumlar gösterilirken harita görselleri OpenStreetMap karo sunucularından yüklenir. Bu sırada cihazınızın IP adresi ve görüntülenen harita bölgesi o sunucuya iletilir. Konum eklemeyen veya haritayı açmayan kullanıcılar için böyle bir bağlantı kurulmaz.</p>
+
+    <h2>5. Reklam, analiz ve takip</h2>
+    <p>Defterim reklam göstermez. Analiz, çökme raporlama veya takip araçları içermez. Hesap oluşturmanız gerekmez.</p>
+
+    <h2>6. Yedekler</h2>
+    <p>Oluşturduğunuz yedek dosyaları cihazınızda, seçtiğiniz konuma kaydedilir. Bu dosyaları nereye taşıdığınız ve kiminle paylaştığınız size kalmıştır.</p>
+
+    <h2>7. Verilerin silinmesi</h2>
+    <p>Notlarınızı uygulama içinden silebilirsiniz. Uygulamayı kaldırdığınızda cihazdaki tüm Defterim verileri silinir. Geliştiricide verileriniz bulunmadığı için ayrıca silinmesi gereken bir kayıt yoktur.</p>
+
+    <h2>8. Çocuklar</h2>
+    <p>Defterim çocuklara yönelik değildir ve bilerek çocuklardan veri toplamaz.</p>
+
+    <h2>9. Değişiklikler</h2>
+    <p>Bu politika değişirse güncel hali bu sayfada yayınlanır ve üstteki tarih güncellenir.</p>
+
+    <h2>10. İletişim</h2>
+    <p>Sorularınız için: <a href="mailto:biyoniktech@gmail.com">biyoniktech@gmail.com</a></p>
+  </div>
+</main>
+</body>
+</html>
